@@ -56,7 +56,9 @@ public class AuthInterceptor implements HandlerInterceptor {
                     || path.startsWith("/api/deceased")
                     || path.startsWith("/api/rents")
                     || path.startsWith("/api/sacrifice-books")
-                    || ("GET".equals(method) && (path.startsWith("/api/graves") || path.startsWith("/api/grave-areas") || path.startsWith("/api/dashboard/summary")));
+                    // 接待员菜单里有统计看板，而看板同时请求 summary 与 month-income，
+                    // 因此放行整个 /api/dashboard 的 GET，否则接待员登录后图表区块会 403。
+                    || ("GET".equals(method) && (path.startsWith("/api/graves") || path.startsWith("/api/grave-areas") || path.startsWith("/api/dashboard")));
         }
         if ("finance".equals(role)) {
             return path.startsWith("/api/payments")
