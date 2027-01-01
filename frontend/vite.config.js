@@ -11,5 +11,12 @@ export default defineConfig({
         changeOrigin: true
       }
     }
+  },
+  test: {
+    // jsdom 提供 localStorage / window，路由与 store 才能跑在 Node 里
+    environment: 'jsdom',
+    include: ['src/**/*.spec.js'],
+    setupFiles: ['src/test/setup.js'],
+    reporters: 'default'
   }
 })
