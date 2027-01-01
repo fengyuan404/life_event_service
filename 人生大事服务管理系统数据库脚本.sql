@@ -104,9 +104,12 @@ CREATE TABLE rent_record (
   CONSTRAINT fk_rent_deceased
     FOREIGN KEY (deceased_id) REFERENCES deceased(deceased_id)
     ON UPDATE CASCADE ON DELETE RESTRICT,
+  -- 注意：本外键刻意不使用 ON UPDATE CASCADE。
+  -- grave_id 被下方 STORED 生成列 active_grave_id 引用，MySQL 禁止「被生成列引用的列」
+  -- 上挂可级联更新的外键，否则整条建表语句报 1215 Cannot add foreign key constraint。
   CONSTRAINT fk_rent_grave
     FOREIGN KEY (grave_id) REFERENCES grave(grave_id)
-    ON UPDATE CASCADE ON DELETE RESTRICT,
+    ON DELETE RESTRICT,
   CONSTRAINT fk_rent_staff
     FOREIGN KEY (staff_id) REFERENCES staff(staff_id)
     ON UPDATE CASCADE ON DELETE RESTRICT,
