@@ -13,10 +13,10 @@ import java.sql.Statement;
 /**
  * 集成测试数据库管理：每次 JVM 启动后重建独立的测试库并执行 DDL。
  *
- * <p>使用本机 MySQL 的独立库 {@code life_event_service_test}，与演示库 {@code life_event_service} 完全隔离。
+ * <p>使用本机 MySQL 的独立库 {@code life_event_service_test}，与业务库 {@code life_event_service} 完全隔离。
  * 连接参数沿用后端配置口径：环境变量 {@code DB_USERNAME} / {@code DB_PASSWORD}，缺省 root / 123456。
  *
- * <p>表结构来源为 classpath 的 {@code db/test-schema.sql}（从主 SQL 脚本裁剪的 DDL 段），不加载种子数据，
+ * <p>表结构来源为 classpath 的 {@code db/schema.sql}（与部署时使用的是同一份 DDL），不加载任何初始数据，
  * 保证「空表 + 每个测试自建数据」的确定性基线。
  */
 public final class TestDatabase {
@@ -80,9 +80,9 @@ public final class TestDatabase {
     private static void applySchema() {
         try (Connection connection = DriverManager.getConnection(jdbcUrl(), USERNAME, PASSWORD)) {
             ScriptUtils.executeSqlScript(connection,
-                    new EncodedResource(new ClassPathResource("db/test-schema.sql"), StandardCharsets.UTF_8));
+                    new EncodedResource(new ClassPathResource("db/schema.sql"), StandardCharsets.UTF_8));
         } catch (SQLException ex) {
-            throw new IllegalStateException("执行测试表结构脚本 db/test-schema.sql 失败", ex);
+            throw new IllegalStateException("执行数据库结构脚本 db/schema.sql 失败", ex);
         }
     }
 }

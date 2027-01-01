@@ -69,23 +69,31 @@
 - **闸门前置**：本地 test 与 build 全绿才允许合入，CI 只做远程复核；界面类改动才需要人工抽查，接口行为由测试负责
 - **版本可控**：语义化版本单一来源于后端构建文件，发布脚本同步前端版本并创建 annotated tag；`GET /api/version` 让运行中的实例自证版本
 - **决策与变更留痕**：重大选型写入 ADR（如版本与发布策略），版本差异写入 CHANGELOG，提交信息由仓库内钩子校验
-- **结构可迁移**：数据库结构带 schema 版本标记，结构脚本与测试脚本同源维护，变更前强制备份——结构脚本以重建方式执行，这条纪律比迁移框架更依赖流程约束
+- **结构单一来源**：数据库结构以 `db/schema.sql` 为唯一来源，部署与集成测试共用同一份 DDL（测试库在执行后由用例自建数据并回滚），结构带 schema 版本标记，变更需同步版本号与 CHANGELOG
 
 ## 快速开始
 
-前置条件：JDK 17+、Maven 3.6+、Node.js 18+、MySQL 8.0，且数据库已完成初始化（结构由维护方提供）。
+前置条件：JDK 17+、Maven 3.6+、Node.js 18+、MySQL 8.0。
 
 ```bash
-# 后端：http://localhost:8080
+# 1. 初始化数据库（结构 + 最小初始账号）
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS life_event_service DEFAULT CHARACTER SET utf8mb4 DEFAULT COLLATE utf8mb4_0900_ai_ci;"
+mysql -u root -p life_event_service < backend/src/main/resources/db/schema.sql
+mysql -u root -p life_event_service < backend/src/main/resources/db/seed-minimal.sql
+
+# 2. 后端：http://localhost:8080
 cd backend && mvn spring-boot:run
 
-# 前端：http://localhost:5173
+# 3. 前端：http://localhost:5173
 cd frontend && npm install && npm run dev
 
-# 闸门
+# 4. 闸门
 cd backend && mvn test
 cd frontend && npm test && npm run build
 ```
+
+初始化完成后数据库只有表结构与一个管理员账号，口令在 `seed-minimal.sql` 中为占位值，**使用前请修改**；
+业务数据为空，需登录后按「墓区 → 墓穴 → 家属 → 逝者 → 租赁 → 缴费」的顺序录入。
 
 数据库连接默认 `root` / `123456`，可用 `DB_USERNAME`、`DB_PASSWORD` 环境变量覆盖，或修改 `backend/src/main/resources/application.yml`。开发环境下前端已将 `/api` 代理至后端 8080 端口。
 
