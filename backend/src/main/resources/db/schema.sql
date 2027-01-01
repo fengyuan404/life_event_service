@@ -1,13 +1,17 @@
--- 测试专用表结构（DDL only）
+-- 人生大事服务管理系统 · 数据库结构（DDL）
+-- MySQL 8.0
 --
--- 来源：本地维护的数据库结构脚本（不入库，见 开发进度.md §4）
---   · 8 张核心表 + 业务索引
---   · 3 个业务视图
--- 刻意不包含：DROP/CREATE DATABASE、USE、种子数据（167–273 行）、示例查询/更新/删除语句、GRANT 语句。
--- 原因：集成测试需要「空表 + 每个测试自建数据」的确定性基线，且绝不能触碰 life_event_service 演示库。
+-- 内容：8 张业务表 + 业务索引 + 3 个业务视图。不含任何业务数据与账号。
+-- 用法：
+--   mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS life_event_service DEFAULT CHARACTER SET utf8mb4 DEFAULT COLLATE utf8mb4_0900_ai_ci;"
+--   mysql -u root -p life_event_service < backend/src/main/resources/db/schema.sql
+--   mysql -u root -p life_event_service < backend/src/main/resources/db/seed-minimal.sql
 --
--- 维护约定：数据库表结构发生变化时（见 开发进度.md §4 数据库规范，默认不允许），本文件必须与
--- 结构脚本的对应段落同一次改动内同步，否则集成测试会与真实结构漂移。
+-- schema-version: 1
+-- 结构变更时必须：① 本文件 schema-version +1；② 同步 CHANGELOG.md；③ 同步维护方持有的完整脚本（含业务数据）。
+-- 详见 docs/adr/0001-版本控制与发布策略.md。
+--
+-- 本文件同时被后端集成测试用作建表脚本（support/TestDatabase），因此必须能在空库上完整执行。
 
 -- 1. 员工表
 CREATE TABLE staff (
