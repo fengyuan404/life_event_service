@@ -121,8 +121,9 @@ jobs:
           TOTAL=$((BE + FE))
           echo "总计 ${TOTAL}（后端 ${BE} + 前端 ${FE}）"
           mkdir -p badge-out
-          printf '{"schemaVersion":1,"label":"tests","message":"%s total (%s backend, %s frontend)","color":"brightgreen"}' \
-            "$TOTAL" "$BE" "$FE" > badge-out/tests.json
+          # 徽章文案保持精简：Tests 181 passing；后端与前端明细只打印在日志里
+          printf '{"schemaVersion":1,"label":"Tests","message":"%s passing","color":"2E7D32"}' \
+            "$TOTAL" > badge-out/tests.json
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
