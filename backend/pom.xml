@@ -13,7 +13,7 @@
 
   <groupId>com.lifeevent</groupId>
   <artifactId>life-event-service</artifactId>
-  <version>0.0.1-SNAPSHOT</version>
+  <version>0.1.0</version>
   <name>life-event-service</name>
   <description>人生大事服务管理系统后端</description>
 

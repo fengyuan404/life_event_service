@@ -19,3 +19,8 @@ mybatis-plus:
   global-config:
     banner: false
 
+# 版本号由 Maven 资源过滤（@..@ 定界符）从 pom.xml 注入，GET /api/version 返回该值
+info:
+  app:
+    version: "@project.version@"
+
