@@ -2,6 +2,9 @@ name: verify
 
 # 定位：CI 是本地闸门之后的第二道复核，不替代本地执行。
 # 本地必须先跑通 mvn test / npm test / npm run build，再推送。
+#
+# 测试数量徽章：backend / frontend 两个作业各自统计用例数并上传 artifact，
+# 由 badge 作业汇总后写入 badges 分支的 tests.json，README 通过 shields endpoint 读取。
 
 on:
   push:
@@ -39,7 +42,7 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      # 测试库由 TestDatabase 在建表前自行创建（life_event_service_test），无需额外初始化
+      # 测试库由 TestDatabase 在建表前自行创建（life_event_service_test），结构与部署共用 db/schema.sql
       - name: mvn verify
         working-directory: backend
         env:
@@ -48,6 +51,18 @@ jobs:
           DB_USERNAME: root
           DB_PASSWORD: '123456'
         run: mvn -B verify
+      - name: 统计后端用例数
+        working-directory: backend
+        run: |
+          COUNT=$(grep -ho 'tests="[0-9]*"' target/surefire-reports/TEST-*.xml \
+                  | grep -o '[0-9]*' | awk '{s+=$1} END {print s+0}')
+          echo "backend=$COUNT"
+          echo "$COUNT" > backend-count.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backend-count
+          path: backend/backend-count.txt
+          if-no-files-found: error
 
   frontend:
     name: 前端构建与单元测试
@@ -65,7 +80,55 @@ jobs:
         run: npm ci
       - name: 单元测试
         working-directory: frontend
-        run: npm test
+        run: npm test -- --reporter=json --outputFile=vitest-report.json
+      - name: 统计前端用例数
+        working-directory: frontend
+        run: |
+          COUNT=$(node -p "require('./vitest-report.json').numTotalTests")
+          echo "frontend=$COUNT"
+          echo "$COUNT" > frontend-count.txt
       - name: 生产构建
         working-directory: frontend
         run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontend-count
+          path: frontend/frontend-count.txt
+          if-no-files-found: error
+
+  badge:
+    name: 更新测试数量徽章
+    needs: [backend, frontend]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: backend-count
+          path: counts/backend
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontend-count
+          path: counts/frontend
+      - name: 汇总并推送到 badges 分支
+        run: |
+          BE=$(tr -d '[:space:]' < counts/backend/backend-count.txt)
+          FE=$(tr -d '[:space:]' < counts/frontend/frontend-count.txt)
+          TOTAL=$((BE + FE))
+          echo "总计 ${TOTAL}（后端 ${BE} + 前端 ${FE}）"
+          mkdir -p badge-out
+          printf '{"schemaVersion":1,"label":"tests","message":"%s total (%s backend, %s frontend)","color":"brightgreen"}' \
+            "$TOTAL" "$BE" "$FE" > badge-out/tests.json
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan badges
+          git rm -rf . > /dev/null
+          cp badge-out/tests.json tests.json
+          git add tests.json
+          git commit -m "chore: 更新测试数量徽章 [skip ci]"
+          git push -f origin badges
