@@ -1,14 +1,25 @@
 name: verify
 
+# 定位：CI 是本地闸门之后的第二道复核，不替代本地执行。
+# 本地必须先跑通 mvn test / npm test / npm run build，再推送。
+
 on:
   push:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   backend:
     name: 后端构建与集成测试
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     services:
       mysql:
         image: mysql:8.0
@@ -41,6 +52,7 @@ jobs:
   frontend:
     name: 前端构建与单元测试
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
