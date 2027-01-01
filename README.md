@@ -2,7 +2,7 @@
 
 # 人生大事服务管理系统
 
-[![CI](https://github.com/fengyuan404/life_event_service/workflows/verify/badge.svg)](https://github.com/fengyuan404/life_event_service/actions/workflows/verify.yml)
+[![CI](https://github.com/fengyuan404/life_event_service/workflows/CI/badge.svg)](https://github.com/fengyuan404/life_event_service/actions/workflows/verify.yml)
 ![Tests](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Ffengyuan404%2Flife_event_service%2Fbadges%2Ftests.json&style=flat-square)
 ![Java 17](https://img.shields.io/badge/Java-17-f89820?style=flat-square&logo=openjdk&logoColor=white)
 ![Spring Boot 3.3](https://img.shields.io/badge/Spring%20Boot-3.3-6DB33F?style=flat-square&logo=springboot&logoColor=white)

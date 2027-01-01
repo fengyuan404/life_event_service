@@ -1,4 +1,4 @@
-name: verify
+name: CI
 
 # 定位：CI 是本地闸门之后的第二道复核，不替代本地执行。
 # 本地必须先跑通 mvn test / npm test / npm run build，再推送。
