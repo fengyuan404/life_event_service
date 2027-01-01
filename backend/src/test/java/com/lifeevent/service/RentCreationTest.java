@@ -214,7 +214,7 @@ class RentCreationTest extends AbstractIntegrationTest {
         assertThat(row.has("familyName")).isTrue();
         assertThat(row.has("graveCode")).isTrue();
         assertThat(row.has("staffName")).isTrue();
-        // base 列来自 select rr.*，为 snake_case，属既有技术债（见 开发进度.md §16 已知注意点）
+        // base 列来自 select rr.*，因此是 snake_case；新增联表查询请显式写 AS camelCase 别名
         assertThat(row.has("rent_id")).isTrue();
         assertThat(row.path("start_date").asText()).isEqualTo(LocalDate.of(2026, 1, 1).toString());
     }
