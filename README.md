@@ -1,3 +1,5 @@
+[English](README_EN.md) | 简体中文
+
 # 人生大事服务管理系统
 
 [![tests](https://img.shields.io/github/actions/workflow/status/fengyuan404/life_event_service/verify.yml?branch=main&label=tests&style=flat-square)](https://github.com/fengyuan404/life_event_service/actions/workflows/verify.yml)
@@ -5,6 +7,7 @@
 ![Spring Boot 3.3](https://img.shields.io/badge/Spring%20Boot-3.3-6DB33F?style=flat-square&logo=springboot&logoColor=white)
 ![Vue 3.5](https://img.shields.io/badge/Vue-3.5-42B883?style=flat-square&logo=vuedotjs&logoColor=white)
 ![MySQL 8](https://img.shields.io/badge/MySQL-8.0-4479A1?style=flat-square&logo=mysql&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-f5b32b?style=flat-square)](LICENSE)
 
 > 以墓穴为管理单元，串联家属与逝者档案、安葬租赁、缴费登记与祭扫预约的业务管理台。
 
@@ -18,9 +21,9 @@
 
 行业与政策依据：
 
-- 国务院《"十四五"国家老龄事业发展和养老服务体系规划》（国发〔2021〕35 号）
-- 国务院办公厅《关于发展银发经济增进老年人福祉的意见》（国办发〔2024〕1 号）
-- 殡葬服务由民政部门主管，业务开展受《殡葬管理条例》等法规规范
+- [国务院《"十四五"国家老龄事业发展和养老服务体系规划》（国发〔2021〕35 号）](https://www.gov.cn/zhengce/content/2022-02/21/content_5674844.htm)
+- [国务院办公厅《关于发展银发经济增进老年人福祉的意见》（国办发〔2024〕1 号）](https://www.gov.cn/zhengce/zhengceku/202401/content_6926088.htm)
+- [《殡葬管理条例》（国务院令第 824 号，2025 年 12 月 12 日公布，2026 年 3 月 30 日施行）](https://www.gov.cn/gongbao/2026/issue_12506/202601/content_7055203.html)，殡葬服务由民政部门主管
 
 ## 功能
 
@@ -97,10 +100,11 @@ cd frontend && npm test && npm run build
 
 数据库连接默认 `root` / `123456`，可用 `DB_USERNAME`、`DB_PASSWORD` 环境变量覆盖，或修改 `backend/src/main/resources/application.yml`。开发环境下前端已将 `/api` 代理至后端 8080 端口。
 
-初始账号由数据结构初始化时写入，登录凭据以账号表记录为准；投入正式使用前请按实际人员调整，并将不必要账号的 `status` 置为 `disabled`。
-
 ## 文档
 
 - [CHANGELOG.md](CHANGELOG.md) —— 版本变更记录
 - [docs/adr/0001-版本控制与发布策略.md](docs/adr/0001-版本控制与发布策略.md) —— 版本与发布决策
-- [前后端项目开发大纲.md](前后端项目开发大纲.md) —— 设计与接口范围
+
+## License
+
+[MIT](LICENSE)
