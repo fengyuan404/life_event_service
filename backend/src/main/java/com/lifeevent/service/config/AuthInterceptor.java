@@ -28,7 +28,8 @@ public class AuthInterceptor implements HandlerInterceptor {
             return true;
         }
         String path = request.getRequestURI();
-        if (path.startsWith("/api/auth/login")) {
+        // 公开接口：登录、版本信息（后者只返回名称与版本，不含业务数据）
+        if (path.startsWith("/api/auth/login") || path.equals("/api/version")) {
             return true;
         }
         Staff staff = authService.findByToken(request.getHeader("X-Auth-Token"));

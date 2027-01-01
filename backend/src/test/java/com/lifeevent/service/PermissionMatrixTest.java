@@ -48,6 +48,7 @@ class PermissionMatrixTest extends AbstractIntegrationTest {
     }
 
     private static final List<Endpoint> MATRIX = List.of(
+            ep("GET", "/api/version", "admin", "receptionist", "finance"),
             ep("GET", "/api/dashboard/summary", "admin", "receptionist", "finance"),
             ep("GET", "/api/dashboard/month-income", "admin", "receptionist", "finance"),
             ep("GET", "/api/families", "admin", "receptionist"),
@@ -143,13 +144,29 @@ class PermissionMatrixTest extends AbstractIntegrationTest {
         }
     }
 
+    /** 无需登录即可访问的公开接口：登录与版本信息。 */
+    private static final Set<String> PUBLIC_PATHS = Set.of("/api/version");
+
     @Test
-    @DisplayName("P-06 未登录访问任一业务接口都是 401，不会是 403")
+    @DisplayName("P-06 未登录访问任一受保护接口都是 401，不会是 403")
     void anonymousGetsUnauthorizedNotForbidden() throws Exception {
         for (Endpoint endpoint : MATRIX) {
+            if (PUBLIC_PATHS.contains(endpoint.path())) {
+                continue;
+            }
             assertThat(call(endpoint, null).andReturn().getResponse().getStatus())
                     .as("%s %s 未登录应为 401", endpoint.method(), endpoint.path())
                     .isEqualTo(401);
+        }
+    }
+
+    @Test
+    @DisplayName("P-07 公开接口无需登录即可访问")
+    void publicEndpointsNeedNoAuth() throws Exception {
+        for (String path : PUBLIC_PATHS) {
+            assertThat(apiGet(path, null).andReturn().getResponse().getStatus())
+                    .as("%s 应为公开接口", path)
+                    .isEqualTo(200);
         }
     }
 }

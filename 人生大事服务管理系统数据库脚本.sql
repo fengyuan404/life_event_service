@@ -1,5 +1,10 @@
 -- 人生大事服务管理系统数据库脚本
 -- MySQL 8.0
+--
+-- schema-version: 1
+-- 结构变更时必须：①本行版本号 +1；②同步 backend/src/test/resources/db/test-schema.sql；
+-- ③在 CHANGELOG.md 记录 schema: vN → vN+1。详见 docs/adr/0001-版本控制与发布策略.md。
+-- 注意：本脚本以 DROP DATABASE 开头，重建会清空现有数据，执行前先备份。
 
 DROP DATABASE IF EXISTS life_event_service;
 CREATE DATABASE life_event_service

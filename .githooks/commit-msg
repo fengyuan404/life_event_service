@@ -1,0 +1,25 @@
+#!/bin/sh
+# 提交信息格式校验：<type>: <中文祈使句>
+# type 取值见 docs/adr/0001-版本控制与发布策略.md
+# 通过 core.hooksPath 生效：git config core.hooksPath .githooks
+
+msg_file="$1"
+subject=$(head -n 1 "$msg_file")
+
+# 合并、回滚等自动生成的提交不参与校验
+case "$subject" in
+  "Merge "*|"Revert "*|"fixup! "*|"squash! "*)
+    exit 0
+    ;;
+esac
+
+if printf '%s' "$subject" | grep -Eq '^(feat|fix|docs|test|refactor|chore|ci|style|perf)(\([^)]+\))?: .+'; then
+  exit 0
+fi
+
+echo "[commit-msg] 提交信息不符合规范" >&2
+echo "  当前：$subject" >&2
+echo "  要求：<type>: <祈使句>，例如 fix: 修复租赁日期越界未校验" >&2
+echo "  type：feat|fix|docs|test|refactor|chore|ci|style|perf" >&2
+echo "  详见：docs/adr/0001-版本控制与发布策略.md" >&2
+exit 1
