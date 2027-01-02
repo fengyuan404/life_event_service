@@ -22,7 +22,7 @@
         <el-table-column label="状态" width="110"><template #default="{ row }"><span :class="statusClass(get(row, 'checkinStatus', 'checkin_status'))">{{ statusText(get(row, 'checkinStatus', 'checkin_status')) }}</span></template></el-table-column>
         <el-table-column label="登记人" min-width="110"><template #default="{ row }">{{ get(row, 'staffName') }}</template></el-table-column>
         <el-table-column label="特殊需求" min-width="180" show-overflow-tooltip><template #default="{ row }">{{ get(row, 'specialNeed', 'special_need') }}</template></el-table-column>
-        <el-table-column label="操作" width="170" fixed="right">
+        <el-table-column label="操作" width="200" fixed="right">
           <template #default="{ row }">
             <div class="table-actions">
               <el-button :icon="CircleCheck" :disabled="get(row, 'checkinStatus', 'checkin_status') !== 'booked'" @click="checkin(row)">核销</el-button>
