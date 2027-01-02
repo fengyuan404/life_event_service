@@ -64,6 +64,15 @@ jobs:
           path: backend/backend-count.txt
           if-no-files-found: error
 
+  wording:
+    name: 术语与文案闸门
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: 检查禁用表述
+        run: bash scripts/check-wording.sh
+
   frontend:
     name: 前端构建与单元测试
     runs-on: ubuntu-latest

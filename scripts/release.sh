@@ -16,7 +16,7 @@ SUMMARY="${2:-}"
 
 if [ -z "$VERSION" ] || [ -z "$SUMMARY" ]; then
   echo "用法：scripts/release.sh <版本号> \"<一句话说明>\"" >&2
-  echo "示例：scripts/release.sh 0.2.0 \"v0.2.0：演示流程与文档定稿\"" >&2
+  echo "示例：scripts/release.sh 0.2.0 \"v0.2.0：核心流程与文档定稿\"" >&2
   exit 1
 fi
 
