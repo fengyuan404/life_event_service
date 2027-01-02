@@ -127,7 +127,7 @@ class QueryPaginationTest extends AbstractIntegrationTest {
     }
 
     @Test
-    @DisplayName("Q-08 已过期租赁不再出现在生效续费提醒里（只看 active）")
+    @DisplayName("Q-08 已取消的租赁不进入续费提醒（只看 active）")
     void cancelledRentIsNotInExpiringList() throws Exception {
         LocalDate today = LocalDate.now();
         int familyId = fixtures.family();
@@ -137,5 +137,19 @@ class QueryPaginationTest extends AbstractIntegrationTest {
 
         var rows = json(apiGet("/api/rents/expiring", token)).path("data");
         assertThat(rows.toString()).doesNotContain("\"rent_id\":" + cancelled);
+    }
+
+    @Test
+    @DisplayName("Q-09 到期日已过的有效租赁不进入 90 天提醒（提醒只讲未来）")
+    void overdueRentIsNotInExpiringList() throws Exception {
+        LocalDate today = LocalDate.now();
+        int familyId = fixtures.family();
+        int areaId = fixtures.graveArea();
+        int overdue = fixtures.rent(familyId, fixtures.deceased(familyId), fixtures.grave(areaId, "rented"),
+                staffId, today.minusYears(2), today.minusDays(1), "active");
+
+        var rows = json(apiGet("/api/rents/expiring", token)).path("data");
+        assertThat(rows.toString()).as("到期日已过的 active 订单不应被算作即将到期")
+                .doesNotContain("\"rent_id\":" + overdue);
     }
 }
