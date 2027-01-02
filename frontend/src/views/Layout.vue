@@ -16,7 +16,7 @@
       <el-header class="header">
         <div>
           <strong>{{ currentLabel }}</strong>
-          <span class="muted">核心业务闭环演示</span>
+          <span class="muted">业务全流程</span>
         </div>
         <div class="userbar">
           <el-tag effect="plain">{{ roleLabel }}</el-tag>

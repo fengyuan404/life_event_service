@@ -1,17 +1,37 @@
 #!/bin/sh
-# 提交信息格式校验：<type>: <中文祈使句>
-# type 取值见 docs/adr/0001-版本控制与发布策略.md
+# 提交信息校验：
+#   1) 格式 <type>: <中文祈使句>
+#   2) 禁用表述（课设 / 课程设计 / 演示 / demo / 课程作业 / 答辩）
+# 规则见 docs/adr/0001-版本控制与发布策略.md 与 AGENTS.md §0.1
 # 通过 core.hooksPath 生效：git config core.hooksPath .githooks
 
 msg_file="$1"
 subject=$(head -n 1 "$msg_file")
 
-# 合并、回滚等自动生成的提交不参与校验
+# 合并、回滚等自动生成的提交只跳过格式校验，仍要检查措辞
 case "$subject" in
   "Merge "*|"Revert "*|"fixup! "*|"squash! "*)
-    exit 0
+    skip_format=1
+    ;;
+  *)
+    skip_format=0
     ;;
 esac
+
+# 1) 禁用表述：整条提交信息（含正文）都不允许出现
+violations=$(grep -nE '课设|课程设计|演示|(^|[^A-Za-z])[Dd][Ee][Mm][Oo]([^A-Za-z]|$)|课程作业|大作业|答辩' "$msg_file" || true)
+if [ -n "$violations" ]; then
+  echo "[commit-msg] 提交信息包含禁用表述：" >&2
+  printf '%s\n' "$violations" >&2
+  echo "  改用中性表述：管理 / 查询 / 维护 / 业务 / 初始账号 / 业务库 / 核心流程" >&2
+  echo "  规则：AGENTS.md §0.1（本机私有）与 docs/adr/0001" >&2
+  exit 1
+fi
+
+# 2) 格式
+if [ "$skip_format" -eq 1 ]; then
+  exit 0
+fi
 
 if printf '%s' "$subject" | grep -Eq '^(feat|fix|docs|test|refactor|chore|ci|style|perf)(\([^)]+\))?: .+'; then
   exit 0

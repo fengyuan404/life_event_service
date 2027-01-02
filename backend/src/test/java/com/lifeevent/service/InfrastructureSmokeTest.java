@@ -47,8 +47,8 @@ class InfrastructureSmokeTest extends AbstractIntegrationTest {
     }
 
     @Test
-    @DisplayName("测试库与演示库相互隔离")
-    void isolatedFromDemoDatabase() {
+    @DisplayName("测试库与业务库相互隔离")
+    void isolatedFromBusinessDatabase() {
         String current = jdbcTemplate.queryForObject("select database()", String.class);
         assertThat(current).isEqualTo("life_event_service_test");
     }

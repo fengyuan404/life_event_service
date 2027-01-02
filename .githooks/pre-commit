@@ -1,0 +1,9 @@
+#!/bin/sh
+# 提交前闸门：检查暂存内容与工作区是否出现禁用表述
+# 规则见 AGENTS.md §0.1（本机私有）与 docs/adr/0001
+# 通过 core.hooksPath 生效：git config core.hooksPath .githooks
+
+bash scripts/check-wording.sh || {
+  echo "[pre-commit] 已在提交前拦下：请按上面的提示改写文案，再重新提交" >&2
+  exit 1
+}

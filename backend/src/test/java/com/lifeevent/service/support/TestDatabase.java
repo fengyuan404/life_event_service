@@ -21,7 +21,7 @@ import java.sql.Statement;
  */
 public final class TestDatabase {
 
-    /** 测试库名，与演示库 life_event_service 隔离，禁止修改为演示库名。 */
+    /** 测试库名，与业务库 life_event_service 隔离，禁止修改为业务库名。 */
     public static final String DB_NAME = "life_event_service_test";
 
     private static final String HOST = System.getenv().getOrDefault("DB_HOST", "localhost");

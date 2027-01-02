@@ -3,7 +3,7 @@
     <section class="login-panel">
       <div>
         <h1>人生大事服务管理系统</h1>
-        <p>租赁、缴费、祭扫预约一体化演示后台</p>
+        <p>租赁、缴费、祭扫预约一体化管理后台</p>
       </div>
       <el-form ref="formRef" :model="form" :rules="rules" label-position="top" @keyup.enter="submit">
         <el-form-item label="账号" prop="username">
@@ -14,11 +14,6 @@
         </el-form-item>
         <el-button type="primary" size="large" :loading="loading" @click="submit">登录</el-button>
       </el-form>
-      <div class="demo-accounts">
-        <span>admin01 / hash_admin01</span>
-        <span>recv01 / hash_recv01</span>
-        <span>fin01 / hash_fin01</span>
-      </div>
     </section>
   </main>
 </template>
@@ -86,14 +81,6 @@ p {
 
 .el-button {
   width: 100%;
-}
-
-.demo-accounts {
-  display: grid;
-  gap: 6px;
-  margin-top: 18px;
-  color: #64748b;
-  font-size: 13px;
 }
 </style>
 

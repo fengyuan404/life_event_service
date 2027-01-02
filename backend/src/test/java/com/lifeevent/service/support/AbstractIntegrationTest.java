@@ -28,7 +28,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
  *
  * <p>约定：
  * <ul>
- *   <li>数据库指向 {@link TestDatabase} 重建的独立测试库，绝不触碰演示库 life_event_service；</li>
+ *   <li>数据库指向 {@link TestDatabase} 重建的独立测试库，绝不触碰业务库 life_event_service；</li>
  *   <li>类级 {@code @Transactional}，每个测试方法结束后自动回滚，测试之间互不污染；</li>
  *   <li>{@code webEnvironment = MOCK} 下 MockMvc 与服务端同线程，因此回滚对写入同样生效；</li>
  *   <li>数据一律由 {@link #fixtures} 自建，不依赖种子数据。</li>
