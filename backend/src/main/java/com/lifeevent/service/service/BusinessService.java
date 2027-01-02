@@ -208,7 +208,9 @@ public class BusinessService {
 
     public List<Map<String, Object>> expiringRents() {
         return jdbcTemplate.queryForList(baseRentSql() + """
-                where rr.rent_status='active' and rr.expire_date <= date_add(curdate(), interval 90 day)
+                where rr.rent_status='active'
+                  and rr.expire_date >= curdate()
+                  and rr.expire_date <= date_add(curdate(), interval 90 day)
                 order by rr.expire_date
                 """);
     }
